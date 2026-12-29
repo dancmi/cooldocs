@@ -4,8 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>c00l d0cuments! - Declassified Archive</title>
+    <meta name="description" content="Declassified government documents, corporate memos, and other cool stuff, free to read and download.">
+    <meta property="og:title" content="c00l d0cuments! - Declassified Archive">
+    <meta property="og:description" content="Declassified government documents, corporate memos, and other cool stuff, free to read and download.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dancmi.github.io/cooldocs/">
+    <meta property="og:image" content="https://dancmi.github.io/cooldocs/USA-911.gif">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Georgia:wght@400;700&family=Courier+New&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Main Header -->
@@ -24,16 +30,18 @@
     <!-- Music Section -->
     <section class="music-section">
         <h3>Background Music: Raxlen Slice</h3>
-        <p>Click to open in YouTube:</p>
+        <div class="music-player"><div id="player"></div></div>
+        <p id="music-note" hidden>Click anywhere on the page to start the music.</p>
+        <p>Or open a song in YouTube:</p>
         <div class="music-links">
-            <a href="https://www.youtube.com/watch?v=u-UGp3RFIQM" target="_blank" class="music-link">🎵 Track 1</a>
-            <a href="https://www.youtube.com/watch?v=UQAQySu2MxM" target="_blank" class="music-link">🎵 Track 2</a>
-            <a href="https://www.youtube.com/watch?v=6fFjOJZ_1ik" target="_blank" class="music-link">🎵 Track 3</a>
-            <a href="https://www.youtube.com/watch?v=De8vWH2EAAY" target="_blank" class="music-link">🎵 Track 4</a>
-            <a href="https://www.youtube.com/watch?v=m7itQTtpRZo" target="_blank" class="music-link">🎵 Track 5</a>
-            <a href="https://www.youtube.com/watch?v=2k7jn9so7KM" target="_blank" class="music-link">🎵 Track 6</a>
+            <a href="https://www.youtube.com/watch?v=u-UGp3RFIQM" target="_blank" rel="noopener" class="music-link">🎵 You're a Grand Old Flag</a>
+            <a href="https://www.youtube.com/watch?v=UQAQySu2MxM" target="_blank" rel="noopener" class="music-link">🎵 Marines' Hymn</a>
+            <a href="https://www.youtube.com/watch?v=6fFjOJZ_1ik" target="_blank" rel="noopener" class="music-link">🎵 Star Spangled Banner</a>
+            <a href="https://www.youtube.com/watch?v=De8vWH2EAAY" target="_blank" rel="noopener" class="music-link">🎵 Battle Hymn of the Republic</a>
+            <a href="https://www.youtube.com/watch?v=m7itQTtpRZo" target="_blank" rel="noopener" class="music-link">🎵 Stars and Stripes Forever</a>
+            <a href="https://www.youtube.com/watch?v=2k7jn9so7KM" target="_blank" rel="noopener" class="music-link">🎵 America the Beautiful</a>
         </div>
-        <p><a href="https://www.youtube.com/playlist?list=PLViUP4365gVNCToU-sUoQlcgW0Lqn-eD5" target="_blank">Full Raxlen Slice Playlist →</a></p>
+        <p><a href="https://www.youtube.com/playlist?list=PLViUP4365gVNCToU-sUoQlcgW0Lqn-eD5" target="_blank" rel="noopener">Full Raxlen Slice Playlist →</a></p>
     </section>
 
     <!-- Main Content -->
@@ -65,7 +73,7 @@
                 <div class="doc-category">
                     <h4>Intelligence Operations</h4>
                     <ul>
-                        <li><a href="project-artichoke.html">Project Artichoke Memorandum (1952)</a> - CIA mind control experiments</li>
+                        <li><a href="project-artichoke.html">Project Artichoke Memorandum (1975)</a> - CIA mind control experiments</li>
                         <li><a href="operation-ajax.html">Operation Ajax Planning Documents (1953)</a> - Iran coup blueprint</li>
                         <li><a href="pbsuccess.html">PBSUCCESS Manual (1954)</a> - Guatemala regime change</li>
                         <li><a href="operation-northwoods.html">Operation Northwoods (1962)</a> - Pentagon false flag proposal</li>
@@ -117,9 +125,43 @@
             <p>© 2024 c00l d0cuments! | Declassified Documents and Other Cool Stuff</p>
             <p>Documents obtained through FOIA requests, leaks, or perhaps left behind by a suit in a diner</p>
             <p>For educational, historical research, and curiosity purposes</p>
-            <img src="gayameri00.gif" alt="America" class="footer-gif">
-            <p style="margin-top: 2rem;"><a href="https://www.youtube.com/watch?v=1ErixjISdtA" target="_blank" style="color: #a68b5b; font-weight: bold;">click this i promise its not a rickroll</a></p>
+            <img src="gayameri00.gif" alt="America" class="footer-gif" loading="lazy">
+            <p style="margin-top: 2rem;"><a href="https://www.youtube.com/watch?v=1ErixjISdtA" target="_blank" rel="noopener" style="color: #a68b5b; font-weight: bold;">click this i promise its not a rickroll</a></p>
         </div>
     </footer>
+    <script>
+        // Background music. Browsers block sound until the visitor clicks or presses a key,
+        // so this tries right away, and otherwise starts on the first click or key press.
+        var songs = ['u-UGp3RFIQM', 'UQAQySu2MxM', '6fFjOJZ_1ik', 'De8vWH2EAAY', 'm7itQTtpRZo', '2k7jn9so7KM'];
+        var player, started = false, note = document.getElementById('music-note');
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                width: 320, height: 200, videoId: songs[0],
+                playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+                events: {
+                    onReady: function (e) {
+                        e.target.setVolume(50);
+                        e.target.loadPlaylist(songs);
+                        e.target.setLoop(true);
+                        setTimeout(function () { if (!started) note.hidden = false; }, 2500);
+                    },
+                    onStateChange: function (e) {
+                        if (e.data === YT.PlayerState.PLAYING) { started = true; note.hidden = true; stopWaiting(); }
+                    }
+                }
+            });
+        }
+        function startMusic(e) {
+            if (e.target.closest && e.target.closest('a')) return;
+            if (!started && player && player.playVideo) player.playVideo();
+        }
+        function stopWaiting() {
+            document.removeEventListener('click', startMusic);
+            document.removeEventListener('keydown', startMusic);
+        }
+        document.addEventListener('click', startMusic);
+        document.addEventListener('keydown', startMusic);
+    </script>
+    <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
